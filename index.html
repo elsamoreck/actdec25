@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decode What She's Really Saying</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.15) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(48px, 11vw, 120px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 520px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2.5s infinite;
+        }
+
+        .scroll-cue .arrow {
+            width: 28px;
+            height: 28px;
+            border-right: 2px solid var(--red);
+            border-bottom: 2px solid var(--red);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Category Sections */
+        .category {
+            padding: 90px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .category-num {
+            width: 56px;
+            height: 56px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .category-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .category-title {
+            flex: 1;
+        }
+
+        .category-title .tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--gray);
+            margin-bottom: 4px;
+        }
+
+        .category-title h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .category > p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .category strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .category em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Decode Cards */
+        .decode-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .decode-card {
+            background: var(--off-black);
+            overflow: hidden;
+        }
+
+        .decode-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .decode-says,
+        .decode-means {
+            padding: 20px 24px;
+        }
+
+        .decode-says {
+            background: var(--off-black-2);
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .decode-says h4,
+        .decode-means h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .decode-says h4 {
+            color: var(--gray);
+        }
+
+        .decode-means h4 {
+            color: var(--red);
+        }
+
+        .decode-says p,
+        .decode-means p {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .decode-says p {
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .decode-means p {
+            color: var(--off-white);
+        }
+
+        .decode-bottom {
+            padding: 18px 24px;
+            background: rgba(227, 28, 37, 0.06);
+            border-left: 3px solid var(--red);
+        }
+
+        .decode-bottom h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 8px;
+        }
+
+        .decode-bottom p {
+            font-size: 14px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        /* Key Insight Box */
+        .insight-box {
+            background: var(--off-black);
+            border: 1px solid rgba(227, 28, 37, 0.3);
+            padding: 28px 30px;
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .insight-box p {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .insight-box .accent {
+            color: var(--red);
+        }
+
+        /* Divider */
+        .divider {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .divider p {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            color: var(--white);
+        }
+
+        .divider .accent {
+            color: var(--red);
+        }
+
+        .divider-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .divider-bar span {
+            width: 70px;
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .divider-bar .icon {
+            font-size: 20px;
+            color: var(--red);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .decode-top {
+                grid-template-columns: 1fr;
+            }
+            
+            .decode-says {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+            
+            .divider p {
+                font-size: 24px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>THE DECODER GUIDE</span>
+        </div>
+        <h1>DECODE WHAT<br>SHE'S <span class="accent">REALLY</span><br>SAYING</h1>
+        <p class="hero-sub">Women rarely say exactly what they mean. Learn to read between the lines—and never miss the message again.</p>
+        <div class="scroll-cue">
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Women communicate differently. They hint. They imply. They test. What she says and what she means are often two completely different things—and if you can't decode the difference, you'll miss opportunities and misread signals constantly.</p>
+            <p>This guide breaks down four categories of hidden communication. Master these translations and you'll finally understand what's actually happening beneath her words.</p>
+        </section>
+
+        <section class="category">
+            <div class="category-header">
+                <div class="category-num"><span>01</span></div>
+                <div class="category-title">
+                    <div class="tag">CATEGORY ONE</div>
+                    <h2>THE SOFT REJECTIONS</h2>
+                </div>
+            </div>
+            <p>Women are conditioned to let men down gently. They rarely say "no" directly—they soften it. <strong>If you can't decode soft rejections, you'll waste months chasing someone who already said no.</strong></p>
+
+            <div class="decode-grid">
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"I'm really busy right now."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I'm not interested enough to make time for you.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Back off. If she wanted to see you, she'd offer an alternative. No alternative = no interest.</p>
+                    </div>
+                </div>
+
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"Let's just be friends."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I'm not attracted to you romantically. Period.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Accept it and move on. Don't orbit hoping she'll change her mind—she won't.</p>
+                    </div>
+                </div>
+
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"Maybe we can hang out sometime."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I'm being polite but have no real intention of following through.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Test it once with a specific plan. If she's vague again, she's not interested.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <p>INTERESTED WOMEN MAKE IT <span class="accent">EASY</span>.<br>DISINTERESTED WOMEN MAKE <span class="accent">EXCUSES</span>.</p>
+            </div>
+        </section>
+
+        <section class="category">
+            <div class="category-header">
+                <div class="category-num"><span>02</span></div>
+                <div class="category-title">
+                    <div class="tag">CATEGORY TWO</div>
+                    <h2>THE HIDDEN TESTS</h2>
+                </div>
+            </div>
+            <p>Women test men constantly—usually unconsciously. They're checking if you're who you appear to be. <strong>Fail the test and she loses attraction. Pass it and you become more interesting.</strong></p>
+
+            <div class="decode-grid">
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"You probably say that to all the girls."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I'm testing if you'll get defensive or stay confident.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Don't defend yourself. Agree and amplify: "Only the ones who deserve it." Smile.</p>
+                    </div>
+                </div>
+
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"I bet you're a player."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I'm attracted to you and testing how you handle pressure.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Don't deny or justify. Stay playful: "Terrible one. I keep falling for women like you."</p>
+                    </div>
+                </div>
+
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"Why are you single?"</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I'm screening for red flags. I want to see how you explain yourself.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Don't overshare or seem wounded. Keep it light: "Haven't found anyone worth compromising my peace for. Yet."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <p>TESTS AREN'T <span class="accent">ATTACKS</span>.<br>THEY'RE <span class="accent">INVITATIONS</span> TO PROVE YOURSELF.</p>
+            </div>
+        </section>
+
+        <div class="divider">
+            <p>HER <span class="accent">WORDS</span> ARE THE SURFACE.<br>HER <span class="accent">MEANING</span> IS THE DEPTH.</p>
+            <div class="divider-bar">
+                <span></span>
+                <span class="icon">↓</span>
+                <span></span>
+            </div>
+        </div>
+
+        <section class="category">
+            <div class="category-header">
+                <div class="category-num"><span>03</span></div>
+                <div class="category-title">
+                    <div class="tag">CATEGORY THREE</div>
+                    <h2>THE GREEN LIGHT SIGNALS</h2>
+                </div>
+            </div>
+            <p>When she's interested, she won't always say it directly. She'll hint. She'll create openings. <strong>Miss these signals and you'll think she's not interested—when she's actually waiting for you to make a move.</strong></p>
+
+            <div class="decode-grid">
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"I don't have any plans this weekend."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I'm telling you I'm available. Ask me out.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Take the hint immediately: "Good. You do now. I'm taking you to [specific place]."</p>
+                    </div>
+                </div>
+
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"I've never been to that restaurant you mentioned."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I want you to take me there.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>She's giving you the playbook: "Then it's settled. Friday night. I'm introducing you."</p>
+                    </div>
+                </div>
+
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"It's getting late, I should probably head home..."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I'm giving you one last chance to make a move before this moment ends.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>This is your window. Escalate or let her go: "Not yet. One more drink—or walk with me first."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <p>SHE WON'T ASK FOR WHAT SHE WANTS.<br>SHE'LL CREATE <span class="accent">OPPORTUNITIES</span> FOR YOU TO GIVE IT.</p>
+            </div>
+        </section>
+
+        <section class="category">
+            <div class="category-header">
+                <div class="category-num"><span>04</span></div>
+                <div class="category-title">
+                    <div class="tag">CATEGORY FOUR</div>
+                    <h2>THE RELATIONSHIP WARNINGS</h2>
+                </div>
+            </div>
+            <p>When something's wrong, she often won't say it directly. She'll drop hints hoping you'll pick up on them. <strong>Ignore these warnings and you'll be blindsided when she finally walks away.</strong></p>
+
+            <div class="decode-grid">
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"It's fine. I'm fine."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>It's not fine. I'm upset and you should know why.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Don't accept "fine." Push gently: "I can tell something's off. Talk to me."</p>
+                    </div>
+                </div>
+
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"I just need some space right now."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>Something you did pushed me away and I'm reconsidering this.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Give her space—but not forever. After a few days, address what happened directly.</p>
+                    </div>
+                </div>
+
+                <div class="decode-card">
+                    <div class="decode-top">
+                        <div class="decode-says">
+                            <h4>WHAT SHE SAYS</h4>
+                            <p>"I feel like we never talk anymore."</p>
+                        </div>
+                        <div class="decode-means">
+                            <h4>WHAT SHE MEANS</h4>
+                            <p>I feel disconnected from you. This is a warning sign, not a complaint.</p>
+                        </div>
+                    </div>
+                    <div class="decode-bottom">
+                        <h4>YOUR MOVE</h4>
+                        <p>Don't get defensive. Acknowledge it and act: "You're right. Let's fix that tonight. Full attention, just us."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <p>WHEN SHE STOPS <span class="accent">HINTING</span>,<br>SHE'S STOPPED <span class="accent">CARING</span>.</p>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Now you speak her language. Soft rejections, hidden tests, green lights, relationship warnings—you can decode them all. Stop taking her words at face value. Start reading what's underneath. The men who understand women are the men who hear what she's really saying.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
